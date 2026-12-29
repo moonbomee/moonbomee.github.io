@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메모리 레이서 | 문보미</title>
+<meta name="description" content="숫자를 외워 달리는 레이싱 게임을 FPGA 보드에 구현">
+<meta property="og:title" content="메모리 레이서 | 문보미">
+<meta property="og:description" content="숫자를 외워 달리는 레이싱 게임을 FPGA 보드에 구현">
+<meta property="og:url" content="https://moonbomee.github.io/projects/memory-racer/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav><a href="../../">문보미</a></nav>
+<main class="detail">
+<h1>메모리 레이서</h1>
+<p class="summary">숫자를 외워 달리는 레이싱 게임을 FPGA 보드에 구현</p>
+<dl class="facts"><div><dt>기간</dt><dd>2026.11 ~ 2026.12</dd></div><div><dt>구성</dt><dd>2인, 논리회로설계및실험 텀프로젝트</dd></div><div><dt>맡은 일</dt><dd>Text LCD, 메뉴, 효과음과 배경음악, 서보모터, 스텝모터, EEPROM 랭킹 저장</dd></div><div><dt>기술</dt><dd>Verilog, Vivado, Spartan-7, I2C</dd></div></dl>
+<p class="links"><a href="https://github.com/moonbomee/memory-racer">코드</a></p>
+<figure><a href="../../images/memory-racer.png"><img src="../../images/memory-racer.png" alt="블록도. LCD, 메뉴, 소리, 모터, 랭킹 저장을 맡았다."></a><figcaption>블록도. LCD, 메뉴, 소리, 모터, 랭킹 저장을 맡았다.</figcaption></figure>
+<section><h2>문제 해결</h2>
+<article class="record" id="eeprom-ranking">
+<h3>리셋하면 랭킹이 사라진다</h3>
+<p class="stamp">2026.12.10<span>저장, 가정과 실물 차이</span></p>
+<p class="result"><b>결과</b>실제 보드에서 리셋과 전원 재시작 뒤에도 랭킹이 남는다.</p>
+<dl><div><dt>상황</dt><dd>논리회로설계및실험 텀프로젝트(2인)로 숫자를 외워 달리는 레이싱 게임을 FPGA 보드에 구현했다. 나는 LCD, 메뉴, 소리, 모터와 함께 랭킹을 EEPROM에 저장하는 부분을 맡았다. 게임이 거의 완성된 12월 10일, 66개 항목을 보드에서 하나씩 확인하는 최종 점검을 했다. 그중 리셋한 뒤와 전원을 껐다 켠 뒤에 랭킹이 남는지 보는 두 항목이 실패했다.</dd></div><div><dt>증상</dt><dd>게임 중에는 랭킹이 보이는데, 보드를 리셋하거나 전원을 껐다 켜면 사라졌다.</dd></div><div><dt>헷갈린 점</dt><dd>시뮬레이션은 통과했고 게임 화면에도 랭킹이 나왔다. 화면의 랭킹은 EEPROM이 아니라 FPGA 안의 레지스터 값이었다. 보드 사양표에는 &quot;16kB EEPROM&quot;이라고 적혀 있어 16KB 칩으로 생각했는데, 실제 칩은 16Kbit(2KB)였다.</dd></div><div><dt>원인</dt><dd>보드의 칩은 AT24C16이었다. 주소가 1바이트이고 한 번에 16바이트까지 쓸 수 있는데, 코드는 2바이트 주소로 19바이트를 쓰고 있었다. 시뮬레이션의 EEPROM 모델도 코드와 똑같이 틀려 있었다.</dd></div><div><dt>해결</dt><dd>주소를 1바이트로, 저장 형식을 13바이트로 바꾸고 I2C 속도를 50kHz에서 10kHz로 낮췄다. 시뮬레이션 모델도 실제 칩에 맞췄다.</dd></div><div><dt>확인</dt><dd>바꾼 모델에서 이전 코드는 보드처럼 실패하고 새 코드는 통과했다. 보드에서도 리셋과 전원 재시작 뒤에 랭킹이 남았다.</dd></div>
+<div class="lesson"><dt>배운 점</dt><dd>시험용 모델이 코드와 같은 가정을 하면, 가정이 틀려도 시험은 통과한다. 부품은 실물의 모델명부터 확인한다.</dd></div></dl>
+
+</article>
+</section>
+</main>
+<footer><span><a href="https://github.com/moonbomee">GitHub</a></span><span>2026.12.29 수정</span></footer>
+</body>
+</html>

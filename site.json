@@ -1,0 +1,13 @@
+{
+  "name": "문보미",
+  "school": "부산대학교 정보컴퓨터공학부 컴퓨터공학전공",
+  "github": "https://github.com/moonbomee",
+  "url": "https://moonbomee.github.io/",
+  "projects": {
+    "메모리 레이서": { "slug": "memory-racer", "image": "memory-racer.png", "caption": "블록도. LCD, 메뉴, 소리, 모터, 랭킹 저장을 맡았다." },
+    "AIPMS": { "slug": "aipms", "image": "aipms.jpg", "caption": "예시 데이터를 넣은 프로젝트 화면. 팀이 함께 만들었다." },
+    "피드백 게시판": { "slug": "feedback-board" },
+    "배선 연습": { "slug": "wiring-lab", "image": "wiring-lab.jpg", "caption": "첫 번째 문제 화면. 두 곳을 차례로 누르면 선이 이어진다." },
+    "해빗치": { "slug": "habitchi", "image": "habitchi.png", "caption": "상태에 따라 바뀌는 OLED 화면" }
+  }
+}

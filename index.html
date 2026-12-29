@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문보미 포트폴리오</title>
+<meta name="description" content="부산대학교 정보컴퓨터공학부 컴퓨터공학전공 문보미의 프로젝트와 문제 해결 기록">
+<meta property="og:title" content="문보미 포트폴리오">
+<meta property="og:description" content="부산대학교 정보컴퓨터공학부 컴퓨터공학전공 문보미의 프로젝트와 문제 해결 기록">
+<meta property="og:url" content="https://moonbomee.github.io/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="intro"><h1>문보미</h1><p>부산대학교 정보컴퓨터공학부 컴퓨터공학전공</p><p><a href="https://github.com/moonbomee">github.com/moonbomee</a></p></header>
+<main>
+<section><h2>프로젝트</h2>
+<article class="project">
+<div class="side"><h3><a href="projects/memory-racer/">메모리 레이서</a></h3><p>2026.11 ~ 2026.12</p><p>2인, 논리회로설계및실험 텀프로젝트</p></div>
+<div class="main"><p class="summary">숫자를 외워 달리는 레이싱 게임을 FPGA 보드에 구현</p>
+<p class="meta"><b>맡은 일</b>Text LCD, 메뉴, 효과음과 배경음악, 서보모터, 스텝모터, EEPROM 랭킹 저장</p>
+<p class="meta"><b>기술</b>Verilog, Vivado, Spartan-7, I2C</p>
+<ul class="cases"><li><a href="projects/memory-racer/#eeprom-ranking"><strong>리셋하면 랭킹이 사라진다</strong><span>실제 보드에서 리셋과 전원 재시작 뒤에도 랭킹이 남는다.</span></a></li></ul>
+<p class="links"><a href="https://github.com/moonbomee/memory-racer">코드</a></p></div>
+</article>
+<article class="project">
+<div class="side"><h3><a href="projects/aipms/">AIPMS</a></h3><p>2026.08 ~ 2026.09</p><p>팀 프로젝트</p></div>
+<div class="main"><p class="summary">해커톤, 졸업과제 등 여러 프로그램의 팀과 심사를 한곳에서 관리하는 시스템</p>
+<p class="meta"><b>맡은 일</b>자문위원 초대와 권한, 계정 상태 관리, 사용 매뉴얼</p>
+<p class="meta"><b>기술</b>Next.js, TypeScript, Prisma</p>
+<ul class="cases"><li><a href="projects/aipms/#reactivate"><strong>&quot;다시 활성화&quot;가 성공했다는데 접속이 안 된다</strong><span>다시 초대하면 계정도 함께 켜진다. 접속이 안 되는데 성공했다고 나오던 버튼은 없앴다.</span></a></li><li><a href="projects/aipms/#reviewer-scope"><strong>심사위원이 맡지 않은 프로그램까지 투표할 수 있다</strong><span>초대받은 프로그램에서만 심사하고 투표할 수 있다. 초대를 회수하면 그 프로그램의 팀 배정도 함께 지워진다.</span></a></li></ul>
+<p class="links"><a href="https://github.com/2026-PNU-AI-StudyGroup/2026-pnuai-studygroup-01">코드</a></p></div>
+</article>
+<article class="project">
+<div class="side"><h3><a href="projects/feedback-board/">피드백 게시판</a></h3><p>2026.09 ~ 2026.10</p><p>4인, 팀장</p></div>
+<div class="main"><p class="summary">여러 시스템의 문의를 한곳에서 받고 처리하는 게시판</p>
+<p class="meta"><b>맡은 일</b>관리 API, DB 구조와 API 명세</p>
+<p class="meta"><b>기술</b>Spring Boot, JPA, React, H2</p>
+<ul class="cases"><li><a href="projects/feedback-board/#list-speed"><strong>질문이 쌓이면 목록이 느려질 것 같다</strong><span>질문 1,040건에서 대시보드 12ms, 목록 10ms 이내. 로컬 H2에서 인덱스를 추가하기 전에 잰 값이다.</span></a></li></ul>
+<p class="links"><a href="https://github.com/PNUFeedbackBoard/feedback-board">코드</a></p></div>
+</article>
+<article class="project">
+<div class="side"><h3><a href="projects/wiring-lab/">배선 연습</a></h3><p>2026.12</p><p>개인</p></div>
+<div class="main"><p class="summary">빵판 그림에 선을 이으면 채점해 주는 아두이노 배선 연습 사이트</p>
+<p class="meta"><b>맡은 일</b>전체</p>
+<p class="meta"><b>기술</b>JavaScript, SVG, Apps Script, GitHub Pages</p>
+<ul class="cases"><li><a href="projects/wiring-lab/#potentiometer"><strong>가변저항을 거꾸로 꽂아도 정답이 된다</strong><span>GND와 5V 자리를 구분해 채점한다.</span></a></li></ul>
+<p class="links"><a href="https://moonbomee.github.io/arduino-wiring-lab/">실행</a><a href="https://github.com/moonbomee/arduino-wiring-lab">코드</a></p></div>
+</article>
+<article class="project">
+<div class="side"><h3><a href="projects/habitchi/">해빗치</a></h3><p>2026.10 ~ 2026.12</p><p>3인, 어드벤처디자인 텀프로젝트</p></div>
+<div class="main"><p class="summary">생활 습관에 따라 상태가 바뀌는 다마고치. 센서는 하나씩 시험했고, 전체를 연결한 시험은 하지 않음</p>
+
+<p class="meta"><b>기술</b>Arduino Mega, C++, Python</p>
+
+<p class="links"><a href="https://github.com/moonbomee/habitchi">코드</a></p></div>
+</article>
+</section>
+<section><h2>활동</h2><ul class="activities"><li><span>2026.11</span><span>자격</span><span>PCCP Lv.1 <small>C++</small></span></li><li><span>2025</span><span>수상</span><span>PNU SW AI 창의융합 해커톤 우수상</span></li></ul></section>
+</main>
+<footer><span><a href="https://github.com/moonbomee">GitHub</a></span><span>2026.12.29 수정</span></footer>
+</body>
+</html>
