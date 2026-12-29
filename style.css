@@ -21,6 +21,7 @@ section + section { margin-top: 72px; }
 .cases { margin-top: 18px; display: grid; gap: 8px; }
 .cases a { display: block; padding: 14px 16px; background: var(--tint); border-radius: 6px; color: inherit; text-decoration: none; }
 .cases a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.cases em { display: block; color: var(--accent); font-size: 14px; font-style: normal; font-weight: 650; }
 .cases strong { display: block; font-weight: 650; }
 .cases span { color: var(--soft); font-size: 15px; }
 .links { margin-top: 16px; display: flex; gap: 20px; }

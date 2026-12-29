@@ -40,6 +40,9 @@ const recordsOf = (name) =>
     .filter((r) => r.project === name)
     .sort((a, b) => (a.importance === b.importance ? b.date.localeCompare(a.date) : a.importance === "높음" ? -1 : 1));
 
+const AI = "AI 활용";
+const usesAI = (r) => r.topics.includes(AI);
+
 const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
 
 function facts(p) {
@@ -84,7 +87,7 @@ function home() {
       const { slug } = site.projects[p.name];
       const cases = recordsOf(p.name)
         .map(
-          (r) => `<li><a href="projects/${slug}/#${r.id}"><strong>${esc(r.title)}</strong><span>${esc(r.result)}</span></a></li>`,
+          (r) => `<li><a href="projects/${slug}/#${r.id}">${usesAI(r) ? `<em>${AI}</em>` : ""}<strong>${esc(r.title)}</strong><span>${esc(r.result)}</span></a></li>`,
         )
         .join("");
       return `<article class="project">
@@ -117,18 +120,17 @@ ${activities ? `<section><h2>활동</h2><ul class="activities">${activities}</ul
 
 function detail(p) {
   const { slug, image, caption } = site.projects[p.name];
-  const records = recordsOf(p.name)
-    .map(
-      (r) => `<article class="record" id="${r.id}">
+  const article = (r) => `<article class="record" id="${r.id}">
 <h3>${esc(r.title)}</h3>
-<p class="stamp">${r.date.replaceAll("-", ".")}<span>${r.topics.map(esc).join(", ")}</span></p>
+<p class="stamp">${r.date.replaceAll("-", ".")}<span>${r.topics.filter((t) => t !== AI).map(esc).join(", ")}</span></p>
 <p class="result"><b>결과</b>${rich(r.result)}</p>
 <dl>${r.body.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join("")}
 <div class="lesson"><dt>배운 점</dt><dd>${rich(r.lesson)}</dd></div></dl>
-${r.link && r.link !== p.code ? `<p class="links">${link(r.link, "변경 내용")}</p>` : ""}
-</article>`,
-    )
-    .join("\n");
+${r.link && r.link !== p.code ? `<p class="links">${link(r.link, r.link.includes("/pulls") ? "PR 목록" : "변경 내용")}</p>` : ""}
+</article>`;
+  const records = recordsOf(p.name);
+  const section = (title, list) =>
+    list.length ? `<section><h2>${title}</h2>\n${list.map(article).join("\n")}\n</section>` : "";
   return page({
     title: `${p.name} | ${site.name}`,
     description: p.summary,
@@ -141,7 +143,8 @@ ${r.link && r.link !== p.code ? `<p class="links">${link(r.link, "변경 내용"
 ${facts(p)}
 ${links(p)}
 ${image ? `<figure><a href="../../images/${image}"><img src="../../images/${image}" alt="${esc(caption)}"></a><figcaption>${esc(caption)}</figcaption></figure>` : ""}
-${records ? `<section><h2>문제 해결</h2>\n${records}\n</section>` : ""}
+${section(AI, records.filter(usesAI))}
+${section("문제 해결", records.filter((r) => !usesAI(r)))}
 </main>`,
   });
 }

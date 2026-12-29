@@ -4,8 +4,8 @@
     { "name": "메모리 레이서", "summary": "숫자를 외워 달리는 레이싱 게임을 FPGA 보드에 구현", "period": "2026.11 ~ 2026.12", "team": "2인, 논리회로설계및실험 텀프로젝트", "role": "Text LCD, 메뉴, 효과음과 배경음악, 서보모터, 스텝모터, EEPROM 랭킹 저장", "stack": "Verilog, Vivado, Spartan-7, I2C", "code": "https://github.com/moonbomee/memory-racer" },
     { "name": "AIPMS", "summary": "해커톤, 졸업과제 등 여러 프로그램의 팀과 심사를 한곳에서 관리하는 시스템", "period": "2026.08 ~ 2026.09", "team": "팀 프로젝트", "role": "자문위원 초대와 권한, 계정 상태 관리, 사용 매뉴얼", "stack": "Next.js, TypeScript, Prisma", "code": "https://github.com/2026-PNU-AI-StudyGroup/2026-pnuai-studygroup-01" },
     { "name": "피드백 게시판", "summary": "여러 시스템의 문의를 한곳에서 받고 처리하는 게시판", "period": "2026.09 ~ 2026.10", "team": "4인, 팀장", "role": "관리 API, DB 구조와 API 명세", "stack": "Spring Boot, JPA, React, H2", "code": "https://github.com/PNUFeedbackBoard/feedback-board" },
-    { "name": "배선 연습", "summary": "빵판 그림에 선을 이으면 채점해 주는 아두이노 배선 연습 사이트", "period": "2026.12", "team": "개인", "role": "전체", "stack": "JavaScript, SVG, Apps Script, GitHub Pages", "code": "https://github.com/moonbomee/arduino-wiring-lab", "run": "https://moonbomee.github.io/arduino-wiring-lab/" },
-    { "name": "해빗치", "summary": "생활 습관에 따라 상태가 바뀌는 다마고치. 센서는 하나씩 시험했고, 전체를 연결한 시험은 하지 않음", "period": "2026.10 ~ 2026.12", "team": "3인, 어드벤처디자인 텀프로젝트", "stack": "Arduino Mega, C++, Python", "code": "https://github.com/moonbomee/habitchi" }
+    { "name": "배선 연습", "summary": "시험공부를 위해 AI로 만든 아두이노 배선 연습 사이트. 빵판 그림에 선을 이으면 채점해 준다", "period": "2026.12", "team": "개인", "role": "기획, AI 작업 지시, 결과 확인", "stack": "Claude Code, JavaScript, SVG, Apps Script, GitHub Pages", "code": "https://github.com/moonbomee/arduino-wiring-lab", "run": "https://moonbomee.github.io/arduino-wiring-lab/" },
+    { "name": "해빗치", "summary": "생활 습관에 따라 상태가 바뀌는 다마고치", "period": "2026.10 ~ 2026.12", "team": "3인, 어드벤처디자인 텀프로젝트", "stack": "Arduino Mega, C++, Python", "code": "https://github.com/moonbomee/habitchi" }
   ],
   "records": [
     {
@@ -59,19 +59,21 @@
       ]
     },
     {
-      "id": "potentiometer", "project": "배선 연습", "title": "가변저항을 거꾸로 꽂아도 정답이 된다", "date": "2026-12-08", "topics": ["가정과 실물 차이"], "importance": "보통", "status": "해결",
-      "result": "GND와 5V 자리를 구분해 채점한다.",
-      "lesson": "채점 기준의 빈틈은 만든 사람이 직접 풀어 봐야 보인다.",
-      "link": "https://github.com/moonbomee/arduino-wiring-lab/pull/22",
+      "id": "ai-wiring-lab", "project": "배선 연습", "title": "시험이 이틀 남았는데 배선을 연습할 곳이 없다", "date": "2026-12-07", "topics": ["AI 활용"], "importance": "높음", "status": "해결",
+      "result": "AI에게 맡겨 27분 만에 첫 버전을 써 봤고, 약 2시간 만에 17문제를 담아 배포했다.",
+      "lesson": "첫 버전을 빨리 받아 직접 써 봐야 다음 지시를 구체적으로 할 수 있다. AI에게 맡기는 일이 많아질수록 작업 순서와 확인 방법을 먼저 정한다.",
+      "link": "https://github.com/moonbomee/arduino-wiring-lab/pulls?q=is%3Apr+is%3Amerged",
       "body": [
-        ["상황", "어드벤처디자인 기말에는 코드를 보고 인쇄된 빵판 그림에 점퍼선을 그리는 문제가 나온다. 혼자 그리면 맞았는지 확인할 수 없어서, 선을 이으면 채점해 주는 연습 사이트를 만들었다. 시험 전날인 12월 8일, 그 사이트로 직접 문제를 풀고 있었다."],
-        ["증상", "가변저항의 어느 쪽 다리가 GND인지 그림만 보고는 알 수 없었다. 채점도 양 끝을 바꿔 꽂은 답을 정답으로 처리했다. 실제로는 바꿔 꽂으면 손잡이를 돌리는 방향과 값이 반대가 된다."],
-        ["원인", "양 끝을 구분하지 않고 같은 것으로 채점했다."],
-        ["해결", "손잡이를 바라보는 방향을 기준으로 GND와 5V 자리를 구분했다."]
+        ["상황", "어드벤처디자인 기말에는 코드를 보고 인쇄된 빵판 그림에 점퍼선을 그리는 문제가 나온다. 시험 이틀 전인 12월 7일, 선을 이으면 작동하는지 채점해 주는 연습 도구가 필요해서 Claude Code로 사이트를 만들었다."],
+        ["역할 분담", "공부를 봐 주는 AI와 사이트를 만드는 AI를 따로 두고 동시에 진행했다. 한쪽에서 설명을 듣고 문제를 받으면, 옆에 띄운 사이트에서 바로 풀었다. 맞힌 문제를 기록하는 데이터 구조는 유지보수하기 쉬워야 해서 더 높은 모델이 설계하게 했다."],
+        ["지시", "화면에 넣을 것과 뺄 것은 내가 정했다. 틀린 이유는 바로 보여 주지 않고 힌트를 눌러야 나오게 했고, 영어 문제 아래에 한국어 번역을 붙이게 했다. 맞힌 기록은 로그인 없이 남게 했다."],
+        ["작업 순서", "AI가 코드를 바로 합치지 않고 이슈를 올리고, 브랜치에서 고치고, PR로 합치게 했다. 이틀 동안 이슈 15개와 PR 9개가 남았다."],
+        ["확인", "채점은 AI가 319번 시험했다. 17문제 모두 정답 배선은 통과하고, 빈 배선과 선을 하나 뺀 배선은 오답으로 나왔다. 나는 문제를 직접 풀면서 LED 다리 길이가 구분되게 하고, 7세그먼트를 강의 자료와 같은 모양으로 바꾸게 했다."]
       ]
     }
   ],
   "activities": [
+    { "name": "기업문제해결형 단기인턴십 최우수상", "kind": "수상", "when": "2026.12", "note": "양산부산대병원, 팀원으로 참가" },
     { "name": "PCCP Lv.1", "kind": "자격", "when": "2026.11", "note": "C++" },
     { "name": "PNU SW AI 창의융합 해커톤 우수상", "kind": "수상", "when": "2025" }
   ]
